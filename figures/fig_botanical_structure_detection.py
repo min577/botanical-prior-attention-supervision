@@ -35,10 +35,10 @@ CLASS_MAP = {
 }
 
 SMOOTH_SIGMA = 3
-FONT_TITLE = 13
-FONT_LABEL = 11
-FONT_TICK = 10
-FONT_LEGEND = 9
+FONT_TITLE = 15
+FONT_LABEL = 13
+FONT_TICK = 12
+FONT_LEGEND = 11
 
 
 def find_center(img):
@@ -190,10 +190,15 @@ for col_idx, sd in enumerate(species_data):
                label=f'Pith ({pith_stored:.0%})')
     ax.axvline(bark_stored, color='orange', linestyle=':', linewidth=1.5,
                label=f'Bark ({bark_stored:.0%})')
-    ax.set_xlabel('Radial Position', fontsize=FONT_LABEL)
-    ax.set_ylabel('Intensity', fontsize=FONT_LABEL)
-    ax.legend(fontsize=FONT_LEGEND, loc='best')
+    # Only leftmost column gets y-label
+    if col_idx == 0:
+        ax.set_ylabel('Intensity', fontsize=FONT_LABEL)
+    # Only bottom row gets x-label (handled later)
+    ax.set_xlabel('')
     ax.tick_params(labelsize=FONT_TICK)
+    # Only rightmost column gets legend
+    if col_idx == 3:
+        ax.legend(fontsize=FONT_LEGEND, loc='best')
     ax.set_xlim(0, 1)
 
     # ---- Row 2: Smoothed Gradient ----
@@ -207,9 +212,11 @@ for col_idx, sd in enumerate(species_data):
     ax.plot(cambium_stored, gradient_smooth[cambium_idx_plot], 'rv',
             markersize=14, zorder=5, label='Detected peak')
 
-    ax.set_xlabel('Radial Position', fontsize=FONT_LABEL)
-    ax.set_ylabel('|Gradient|', fontsize=FONT_LABEL)
-    ax.legend(fontsize=FONT_LEGEND, loc='best')
+    if col_idx == 0:
+        ax.set_ylabel('|Gradient|', fontsize=FONT_LABEL)
+    ax.set_xlabel('')
+    if col_idx == 3:
+        ax.legend(fontsize=FONT_LEGEND, loc='best')
     ax.tick_params(labelsize=FONT_TICK)
     ax.set_xlim(0, 1)
 
@@ -224,11 +231,21 @@ for col_idx, sd in enumerate(species_data):
     ax.hist(pith_samples, bins=25, alpha=0.7, color='green', label='Pith')
     ax.hist(cambium_samples, bins=25, alpha=0.7, color='red', label='Cambium')
     ax.hist(bark_samples, bins=25, alpha=0.7, color='orange', label='Bark')
+    # Only bottom row gets x-label
     ax.set_xlabel('Radial Position', fontsize=FONT_LABEL)
-    ax.set_ylabel('Count', fontsize=FONT_LABEL)
-    ax.legend(fontsize=FONT_LEGEND)
+    if col_idx == 0:
+        ax.set_ylabel('Count', fontsize=FONT_LABEL)
+    if col_idx == 3:
+        ax.legend(fontsize=FONT_LEGEND)
     ax.tick_params(labelsize=FONT_TICK)
     ax.set_xlim(0, 1)
+
+# Unify y-axis range within each row (rows 1, 2, 3)
+for row_idx in [1, 2, 3]:
+    y_min = min(ax.get_ylim()[0] for ax in axes[row_idx, :])
+    y_max = max(ax.get_ylim()[1] for ax in axes[row_idx, :])
+    for ax in axes[row_idx, :]:
+        ax.set_ylim(y_min, y_max)
 
 # Row labels on the left
 for row_idx, label in enumerate(ROW_LABELS):
@@ -237,8 +254,8 @@ for row_idx, label in enumerate(ROW_LABELS):
                                fontsize=FONT_TITLE, fontweight='bold',
                                rotation=90, va='center', ha='center')
 
-plt.tight_layout(rect=[0.04, 0, 1, 1])
-plt.subplots_adjust(hspace=0.25, wspace=0.25)
+plt.tight_layout(rect=[0.05, 0.02, 1, 1])
+plt.subplots_adjust(hspace=0.3, wspace=0.2)
 
 out_path = OUT_BASE / "paper_figures" / "fig_botanical_structure_detection.png"
 fig.savefig(out_path, dpi=150, bbox_inches='tight', facecolor='white')

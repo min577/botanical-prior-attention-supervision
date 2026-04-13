@@ -156,16 +156,16 @@ def plot_cm(ax, cm, f1, title, show_ylabel=True):
             count = cm[i, j]
             color = 'white' if val > 0.5 else 'black'
             ax.text(j, i, f'{val:.2f}\n({count})', ha='center', va='center',
-                    fontsize=7, fontweight='bold', color=color)
+                    fontsize=13, fontweight='bold', color=color)
 
     ax.set_xticks(range(4))
     ax.set_yticks(range(4))
-    ax.set_xticklabels(CLASS_NAMES, fontsize=8)
-    ax.set_yticklabels(CLASS_NAMES, fontsize=8)
-    ax.set_xlabel('Predicted', fontsize=9)
+    ax.set_xticklabels(CLASS_NAMES, fontsize=14)
+    ax.set_yticklabels(CLASS_NAMES, fontsize=14)
+    ax.set_xlabel('Predicted', fontsize=15)
     if show_ylabel:
-        ax.set_ylabel('True', fontsize=9)
-    ax.set_title(title, fontsize=10, fontweight='bold')
+        ax.set_ylabel('True', fontsize=15)
+    ax.set_title(title, fontsize=16, fontweight='bold')
 
 
 def main():
@@ -198,9 +198,9 @@ def main():
         print(f"  BG F1={bg_f1:.3f}, NoBG F1={nobg_f1:.3f}")
 
     fig.text(0.02, 0.75, 'With\nBackground', ha='center', va='center',
-             fontsize=12, fontweight='bold', rotation=90)
+             fontsize=17, fontweight='bold', rotation=90)
     fig.text(0.02, 0.28, 'Without\nBackground', ha='center', va='center',
-             fontsize=12, fontweight='bold', rotation=90)
+             fontsize=17, fontweight='bold', rotation=90)
     plt.tight_layout(rect=[0.04, 0, 1, 1])
 
     out_path = FIG_DIR / "fig_bg_vs_nobg_cm.png"

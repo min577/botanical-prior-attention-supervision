@@ -35,43 +35,45 @@ def main():
             iou_matrix[i, j] = baseline.get(m, {}).get(cls, {}).get("iou", 0)
             ratio_matrix[i, j] = baseline.get(m, {}).get(cls, {}).get("ratio", 0)
 
-    fig, axes = plt.subplots(1, 2, figsize=(12, 4))
+    fig, axes = plt.subplots(1, 2, figsize=(22, 9))
 
     # (a) IoU heatmap
     ax = axes[0]
     im = ax.imshow(iou_matrix, cmap='Purples', aspect='auto', vmin=0, vmax=0.5)
     ax.set_xticks(range(5))
-    ax.set_xticklabels(MODEL_LABELS, fontsize=9, rotation=25, ha='right')
+    ax.set_xticklabels(MODEL_LABELS, fontsize=22, fontweight='bold', rotation=25, ha='right')
     ax.set_yticks(range(4))
-    ax.set_yticklabels(CLASS_LABELS, fontsize=10)
+    ax.set_yticklabels(CLASS_LABELS, fontsize=22, fontweight='bold')
     for i in range(4):
         for j in range(5):
             val = iou_matrix[i, j]
             color = 'white' if val > 0.3 else 'black'
             ax.text(j, i, f'{val:.2f}', ha='center', va='center',
-                    fontsize=10, fontweight='bold', color=color)
-    ax.set_title('(a) IoU', fontsize=12, fontweight='bold')
-    ax.set_ylabel('Species', fontsize=10)
+                    fontsize=24, fontweight='bold', color=color)
+    ax.set_title('(a) IoU', fontsize=26, fontweight='bold')
+    ax.set_ylabel('Species', fontsize=26, fontweight='bold')
     cbar = plt.colorbar(im, ax=ax, shrink=0.85, pad=0.02)
-    cbar.set_label('IoU', fontsize=9)
+    cbar.set_label('IoU', fontsize=26, fontweight='bold')
+    cbar.ax.tick_params(labelsize=20)
 
     # (b) Activation Ratio heatmap
     ax = axes[1]
     im = ax.imshow(ratio_matrix, cmap='Oranges', aspect='auto', vmin=0, vmax=2.5)
     ax.set_xticks(range(5))
-    ax.set_xticklabels(MODEL_LABELS, fontsize=9, rotation=25, ha='right')
+    ax.set_xticklabels(MODEL_LABELS, fontsize=22, fontweight='bold', rotation=25, ha='right')
     ax.set_yticks(range(4))
-    ax.set_yticklabels(CLASS_LABELS, fontsize=10)
+    ax.set_yticklabels(CLASS_LABELS, fontsize=22, fontweight='bold')
     for i in range(4):
         for j in range(5):
             val = ratio_matrix[i, j]
             color = 'white' if val > 1.5 else 'black'
             ax.text(j, i, f'{val:.1f}\u00d7', ha='center', va='center',
-                    fontsize=10, fontweight='bold', color=color)
-    ax.set_title('(b) Activation Ratio', fontsize=12, fontweight='bold')
-    ax.set_ylabel('Species', fontsize=10)
+                    fontsize=24, fontweight='bold', color=color)
+    ax.set_title('(b) Activation Ratio', fontsize=26, fontweight='bold')
+    ax.set_ylabel('Species', fontsize=26, fontweight='bold')
     cbar = plt.colorbar(im, ax=ax, shrink=0.85, pad=0.02)
-    cbar.set_label('Ratio (>1 = expert-aligned)', fontsize=9)
+    cbar.set_label('Ratio (>1 = expert-aligned)', fontsize=26, fontweight='bold')
+    cbar.ax.tick_params(labelsize=20)
 
     plt.tight_layout()
     out_path = FIG_DIR / "fig_expert_vs_gradcam_validated.png"

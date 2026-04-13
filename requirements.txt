@@ -1,6 +1,6 @@
-torch
+torch>=2.0
 torchvision
-timm
+timm>=0.9
 albumentations
 opencv-python-headless
 scikit-learn
@@ -11,3 +11,4 @@ grad-cam
 tqdm
 tensorboard
 scipy
+segment-anything-2
