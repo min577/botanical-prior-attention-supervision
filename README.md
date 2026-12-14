@@ -1,6 +1,6 @@
 # Botanical Prior-Guided Architecture-Aware Attention Supervision
 
-Official implementation for **"Botanical Prior-Guided Architecture-Aware Attention Supervision for Explainable Herbal Medicine Cross-Section Classification"** (submitted to *Computers and Electronics in Agriculture*).
+Official implementation for **"Botanical Prior-Guided Architecture-Aware Attention Supervision for Explainable Herbal Medicine Cross-Section Classification"**.
 
 ## Overview
 
@@ -109,10 +109,10 @@ Cross-section images of four herbal medicine species (Polygonaceae) were obtaine
 ## Citation
 
 ```bibtex
-@article{kim2026botanical,
+@unpublished{kim2026botanical,
   title={Botanical Prior-Guided Architecture-Aware Attention Supervision for Explainable Herbal Medicine Cross-Section Classification},
   author={Kim, Min-woo and Jeon, Yu-Jin and Park, Yea-Jin and Choi, Chi-Won and Chin, Su-min and Jang, Min-hyeok and Jung, Dae-Hyun},
-  journal={Computers and Electronics in Agriculture},
+  note={Unpublished manuscript},
   year={2026}
 }
 ```
